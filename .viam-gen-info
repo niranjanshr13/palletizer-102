@@ -1,0 +1,13 @@
+{
+  "module_name": "palletizer-102",
+  "visibility": "private",
+  "namespace": "littlevioletrobot",
+  "language": "python",
+  "resource_type": "service",
+  "resource_subtype": "generic",
+  "model_name": "palletizer",
+  "initialize_git": false,
+  "generator_version": "0.1.0",
+  "generated_on": "2026-12-10T23:00:53.615766271Z",
+  "module_readme_link": "README.md"
+}
