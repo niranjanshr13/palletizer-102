@@ -177,6 +177,14 @@ class Palletizer(Generic, EasyResource):  # noqa: F405  (Generic comes from the 
             return {"slot": await self.place()}
         if verb == "pack":
             return {"placed": await self.pack()}
+        if verb == "autopack":
+            max_boxes = command.get("max_boxes_to_pack")
+            if max_boxes is not None:
+                try:
+                    max_boxes = int(max_boxes)
+                except (TypeError, ValueError):
+                    return {"error": "max_boxes_to_pack must be a number"}
+            return await self.autopack(max_boxes)
         if verb == "clear":
             await self.clear_boxes()
             self.placed = []
@@ -482,3 +490,16 @@ class Palletizer(Generic, EasyResource):  # noqa: F405  (Generic comes from the 
                 await self.sequencer.do_command({"clear_box_transform": {"seq": i}})
             except Exception:  # noqa: BLE001
                 pass
+
+    async def autopack(self, max_boxes_to_pack=None):
+        boxes_per_pallet = self.columns * self.rows * self.layers
+        if max_boxes_to_pack is None:
+            max_boxes_to_pack = boxes_per_pallet
+        placed = 0
+        while placed < max_boxes_to_pack:
+            if not await self.pallet_has_room():
+                await self.swap_tray()
+                continue
+            await self.place()
+            placed += 1
+        return {"Number Packed": placed, "Max Boxes": max_boxes_to_pack}
