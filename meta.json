@@ -2,7 +2,7 @@
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "littlevioletrobot:palletizer-102",
   "visibility": "private",
-  "url": "",
+  "url": "https://github.com/niranjanshr13/palletizer-102",
   "description": "Modular generic service: palletizer",
   "markdown_link": "README.md",
   "entrypoint": "dist/main",
